@@ -1,0 +1,8 @@
+streamlit
+google-genai
+pymupdf
+faiss-cpu
+numpy
+python-dotenv
+pytesseract
+pillow
