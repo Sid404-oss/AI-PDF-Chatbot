@@ -4,12 +4,20 @@ import time
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-
+import streamlit as st
 # Load API key from .env
 load_dotenv()
 
 api_key = os.getenv("GEMINI_API_KEY")
 
+if not api_key:
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        pass
+
+if not api_key:
+    raise ValueError("GEMINI_API_KEY is not configured.")
 # Create Gemini client
 client = genai.Client(api_key=api_key)
 
