@@ -18,192 +18,316 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+
 # ---------------- CUSTOM CSS ----------------
 
 st.markdown("""
 <style>
 
+/* MAIN BACKGROUND */
+
 .stApp {
-    background: #0b0d17;
-    color: #f1f1f7;
+    background:
+        radial-gradient(ellipse at 10% 5%, rgba(112, 70, 219, 0.18), transparent 35%),
+        radial-gradient(ellipse at 90% 15%, rgba(37, 99, 235, 0.16), transparent 35%),
+        linear-gradient(135deg, #090D1C, #0D1023 55%, #090D1C);
+    background-attachment: fixed;
+    color: #F1F1F7;
 }
 
-[data-testid="stSidebar"] {
-    background: #111421;
-    border-right: 1px solid #252a3b;
-}
+/* PAGE WIDTH */
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
     max-width: 1150px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
 }
 
-h1, h2, h3, p, label {
-    color: #f1f1f7;
-}
+/* SIDEBAR */
 
-.hero {
-    background: linear-gradient(120deg, #171b31, #24204a);
-    border: 1px solid #39345f;
-    padding: 30px;
-    border-radius: 20px;
-    margin-bottom: 25px;
-}
-
-.hero-title {
-    font-size: 34px;
-    font-weight: 750;
-    color: white;
-    margin-bottom: 8px;
-}
-
-.hero-subtitle {
-    color: #b5b5ce;
-    font-size: 15px;
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #11152A, #0D1020);
+    border-right: 1px solid rgba(167, 139, 250, 0.15);
 }
 
 .brand {
-    font-size: 25px;
+    font-size: 27px;
     font-weight: 800;
-    color: #a78bfa;
-    padding: 15px 0 5px 0;
+    background: linear-gradient(90deg, #C4B5FD, #818CF8, #60A5FA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 15px 0 5px;
 }
 
 .sidebar-text {
-    color: #a6a9bd;
+    color: #AAA6CA;
     font-size: 13px;
 }
 
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(124, 58, 237, 0.32), transparent 35%),
+        linear-gradient(120deg, #171936, #24204A, #17254A);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    padding: 38px;
+    border-radius: 22px;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.2);
+}
+
+.hero-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.hero-subtitle {
+    color: #C4C2DE;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* UPLOAD CARD */
+
+.st-key-upload_card {
+    background: linear-gradient(145deg,
+        rgba(31, 30, 66, 0.95),
+        rgba(20, 25, 49, 0.96)) !important;
+    border: 1px solid rgba(129, 112, 201, 0.55) !important;
+    border-radius: 20px !important;
+    padding: 24px !important;
+    box-shadow:
+        0 0 25px rgba(112, 70, 219, 0.10),
+        inset 0 0 20px rgba(112, 70, 219, 0.04);
+}
+
+.upload-heading {
+    font-size: 21px;
+    font-weight: 750;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.upload-description {
+    color: #AAA6CA;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* FILE UPLOADER */
+
+div[data-testid="stFileUploader"] {
+    background: rgba(13, 17, 37, 0.8);
+    border: 1px dashed #8170C9;
+    border-radius: 14px;
+    padding: 15px;
+    transition: 0.25s ease;
+}
+
+div[data-testid="stFileUploader"]:hover {
+    border-color: #C4B5FD;
+    box-shadow: 0 0 18px rgba(124, 58, 237, 0.15);
+}
+
+div[data-testid="stFileUploader"] section {
+    background: transparent;
+}
+
+div[data-testid="stFileUploader"] label {
+    color: #E9D5FF !important;
+}
+
+/* BUTTONS */
+
+.stButton > button {
+    background: linear-gradient(100deg, #7046DB, #6366F1, #3B82F6);
+    background-size: 200% auto;
+    color: white !important;
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 18px rgba(112, 70, 219, 0.22);
+}
+
+.stButton > button:hover {
+    background-position: right center;
+    border-color: #C4B5FD;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 25px rgba(112, 70, 219, 0.35);
+}
+
+/* STATISTICS */
+
 .stat-card {
-    background: #151a2a;
-    border: 1px solid #292f45;
-    padding: 18px;
-    border-radius: 15px;
+    background: linear-gradient(145deg, #191D38, #14182D);
+    border: 1px solid rgba(129, 112, 201, 0.24);
+    padding: 20px;
+    border-radius: 16px;
     text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(167, 139, 250, 0.65);
 }
 
 .stat-number {
-    color: #a78bfa;
-    font-size: 27px;
-    font-weight: 750;
+    font-size: 29px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #C4B5FD, #818CF8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .stat-label {
-    color: #a6a9bd;
+    color: #AAA6CA;
     font-size: 13px;
+    margin-top: 4px;
 }
+
+/* SECTION HEADINGS */
 
 .section-title {
-    font-size: 20px;
-    font-weight: 700;
-    margin: 25px 0 15px 0;
+    font-size: 21px;
+    font-weight: 750;
+    color: #F1F1F7;
+    margin: 28px 0 16px;
 }
 
+/* CHAT MESSAGES */
+
 div[data-testid="stChatMessage"] {
-    background: #151a2a;
-    border: 1px solid #292f45;
+    background: linear-gradient(145deg, #191D38, #14182D);
+    border: 1px solid rgba(129, 112, 201, 0.22);
     border-radius: 15px;
     padding: 15px;
     margin-bottom: 12px;
 }
 
-.stButton > button {
-    background: linear-gradient(90deg, #7c3aed, #6366f1);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-weight: 600;
-    padding: 10px 18px;
-    transition: 0.2s;
-}
+/* CHAT INPUT */
 
-.stButton > button:hover {
-    border: 1px solid #a78bfa;
-    background: #6d28d9;
-    color: white;
-}
-
-.stTextInput input {
-    background: #151a2a;
-    color: white;
-    border: 1px solid #343a52;
-    border-radius: 10px;
-}
-
-div[data-testid="stFileUploader"] {
-    background: #151a2a;
-    border: 1px dashed #555078;
-    border-radius: 12px;
-    padding: 12px;
-}
-
-hr {
-    border-color: #292f45;
-}
-
-
-#MainMenu {
-    visibility: hidden;
-}
-
-footer {
-    visibility: hidden;
-}
-
-/* Clean single chat input bar */
 div[data-testid="stChatInput"] {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    outline: none !important;
 }
 
 div[data-testid="stChatInput"] > div {
-    background: #171b2b !important;
-    border: 1px solid #343a52 !important;
+    background: #171B32 !important;
+    border: 1px solid #51418A !important;
     border-radius: 14px !important;
-    box-shadow: none !important;
+    box-shadow: 0 0 15px rgba(112, 70, 219, 0.08);
 }
 
 div[data-testid="stChatInput"] textarea {
     background: transparent !important;
     color: white !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-}
-
-div[data-testid="stChatInput"] textarea:focus {
-    border: none !important;
-    box-shadow: none !important;
-    outline: none !important;
 }
 
 div[data-testid="stChatInput"] button {
-    background: #7c3aed !important;
+    background: linear-gradient(100deg, #7046DB, #6366F1) !important;
     color: white !important;
     border-radius: 10px !important;
 }
 
-/* Keep the sidebar reopen button visible */
-[data-testid="stSidebarCollapsedControl"] {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    z-index: 999999 !important;
+/* TEXT INPUTS */
+
+.stTextInput input {
+    background: #171B32;
+    color: white;
+    border: 1px solid #51418A;
+    border-radius: 10px;
 }
 
-/* Keep the Streamlit header available */
+/* GENERAL */
+
+h1, h2, h3, p, label {
+    color: #F1F1F7;
+}
+
+hr {
+    border-color: rgba(129, 112, 201, 0.2);
+}
+
+#MainMenu, footer {
+    visibility: hidden;
+}
+
 [data-testid="stHeader"] {
-    display: block !important;
-    visibility: visible !important;
-    background: transparent !important;
+    background: transparent;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .block-container {
+        padding: 1rem 1rem 2rem !important;
+    }
+
+    .hero {
+        padding: 24px 20px;
+        border-radius: 17px;
+    }
+
+    .hero-title {
+        font-size: 27px;
+    }
+
+    .hero-subtitle {
+        font-size: 13px;
+    }
+
+    .st-key-upload_card {
+        padding: 16px !important;
+    }
+
+    .upload-heading {
+        font-size: 19px;
+    }
+
+    .stat-card {
+        padding: 13px 5px;
+    }
+
+    .stat-number {
+        font-size: 22px;
+    }
+
+    .stat-label {
+        font-size: 10px;
+    }
+
+    .section-title {
+        font-size: 19px;
+    }
+
+    div[data-testid="stChatMessage"] {
+        padding: 11px;
+    }
 }
 
 </style>
 """, unsafe_allow_html=True)
+
+
+# ---------------- SESSION STATE ----------------
+
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
+if "processed_pdf_hash" not in st.session_state:
+    st.session_state.processed_pdf_hash = None
 
 
 # ---------------- PDF PROCESSING ----------------
@@ -228,8 +352,10 @@ def process_pdf(pdf_bytes):
 
 with st.sidebar:
 
-    st.markdown('<div class="brand">✦ NeuraPDF</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="brand">✦ NeuraPDF</div>',
+        unsafe_allow_html=True
+    )
 
     st.markdown(
         '<p class="sidebar-text">Your intelligent PDF assistant</p>',
@@ -238,48 +364,13 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown("### 📄 Your Document")
-
-    uploaded_file = st.file_uploader(
-        "Upload a PDF",
-        type=["pdf"]
-    )
-
-    if uploaded_file is not None:
-
-        pdf_bytes = uploaded_file.getvalue()
-        pdf_hash = hashlib.sha256(pdf_bytes).hexdigest()
-
-        st.success("PDF selected")
-
-        st.caption(uploaded_file.name)
-
-        if st.button("⚡ Process PDF", use_container_width=True):
-
-            try:
-                with st.spinner("Reading and indexing your PDF..."):
-
-                    pages, chunks, index = process_pdf(pdf_bytes)
-
-                    st.session_state.pages = pages
-                    st.session_state.chunks = chunks
-                    st.session_state.index = index
-                    st.session_state.processed_pdf_hash = pdf_hash
-                    st.session_state.chat_history = []
-
-                st.success("Your PDF is ready!")
-
-            except Exception as e:
-                st.error(f"Processing failed: {e}")
-
-    st.divider()
-
     st.markdown("### ⚙️ Chat Settings")
 
     if st.button("🗑️ Clear conversation", use_container_width=True):
-
         st.session_state.chat_history = []
         st.rerun()
+
+    st.divider()
 
     st.markdown(
         '<p class="sidebar-text">Powered by Gemini AI + FAISS</p>',
@@ -287,27 +378,82 @@ with st.sidebar:
     )
 
 
-# ---------------- MAIN CONTENT ----------------
+# ---------------- MAIN HERO ----------------
 
 st.markdown("""
 <div class="hero">
     <div class="hero-title">Chat with your documents.</div>
     <div class="hero-subtitle">
+        Your knowledge, unlocked with AI.
         Upload a PDF, ask questions, and discover information
-        instantly with AI-powered document search.
+        instantly with intelligent document search.
     </div>
 </div>
 """, unsafe_allow_html=True)
 
 
-# Check whether the currently selected PDF has been processed
+# ---------------- UPLOAD SECTION ----------------
+
+with st.container(border=True, key="upload_card"):
+
+    st.markdown(
+        '<div class="upload-heading">📄 Upload your document</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="upload-description">'
+        'Choose a PDF document to start your AI-powered conversation.'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+    uploaded_file = st.file_uploader(
+        "Drop your PDF here or browse your files",
+        type=["pdf"],
+        help="Upload a PDF document."
+    )
+
+    pdf_bytes = None
+    pdf_hash = None
+
+    if uploaded_file is not None:
+
+        pdf_bytes = uploaded_file.getvalue()
+        pdf_hash = hashlib.sha256(pdf_bytes).hexdigest()
+
+        st.success(f"PDF selected: {uploaded_file.name}")
+
+        if st.button("⚡ Process PDF", use_container_width=True):
+
+            try:
+                with st.spinner("Reading, understanding and indexing your PDF..."):
+
+                    pages, chunks, index = process_pdf(pdf_bytes)
+
+                    st.session_state.pages = pages
+                    st.session_state.chunks = chunks
+                    st.session_state.index = index
+
+                    st.session_state.processed_pdf_hash = pdf_hash
+                    st.session_state.chat_history = []
+
+                st.success("Your PDF is ready to explore!")
+                st.rerun()
+
+            except Exception as e:
+                st.error(f"Processing failed: {e}")
+
+
+# ---------------- CHECK PROCESSED PDF ----------------
 
 is_processed = (
     uploaded_file is not None
-    and st.session_state.get("processed_pdf_hash")
-    == hashlib.sha256(uploaded_file.getvalue()).hexdigest()
+    and st.session_state.processed_pdf_hash == pdf_hash
 )
 
+
+# ---------------- PROCESSED PDF INTERFACE ----------------
 
 if is_processed:
 
@@ -315,7 +461,12 @@ if is_processed:
     chunks = st.session_state.chunks
     index = st.session_state.index
 
-    # Statistics
+    # STATISTICS
+
+    st.markdown(
+        '<div class="section-title">📊 Document Overview</div>',
+        unsafe_allow_html=True
+    )
 
     col1, col2, col3 = st.columns(3)
 
@@ -343,28 +494,24 @@ if is_processed:
         </div>
         """, unsafe_allow_html=True)
 
+    # CHAT SECTION
+
     st.markdown(
         '<div class="section-title">💬 Ask your document</div>',
         unsafe_allow_html=True
     )
 
-    # Initialize chat history
-
-    if "chat_history" not in st.session_state:
-        st.session_state.chat_history = []
-
-    # Display conversation
-
     if not st.session_state.chat_history:
-
         st.info("👋 Your document is ready! Ask your first question below.")
+
+    # DISPLAY CHAT HISTORY
 
     for message in st.session_state.chat_history:
 
         with st.chat_message(message["role"]):
             st.write(message["content"])
 
-    # Chat input
+    # CHAT INPUT
 
     question = st.chat_input("Ask anything about your PDF...")
 
@@ -403,22 +550,25 @@ if is_processed:
         except Exception as e:
             st.error(f"Something went wrong: {e}")
 
+
+# ---------------- EMPTY STATE ----------------
+
 else:
 
     st.markdown("""
     <div style="
-        background:#151a2a;
-        border:1px solid #292f45;
-        border-radius:16px;
-        padding:35px;
-        text-align:center;
-        margin-top:25px;
+        background: linear-gradient(145deg, #191D38, #14182D);
+        border: 1px solid rgba(129, 112, 201, 0.25);
+        border-radius: 18px;
+        padding: 30px 20px;
+        text-align: center;
+        margin-top: 25px;
     ">
-        <div style="font-size:45px;">📚</div>
-        <h3>Ready to explore your PDFs?</h3>
-        <p style="color:#a6a9bd;">
-            Upload a document using the sidebar and click
-            Process PDF to start chatting with your document.
+        <div style="font-size: 45px;">📚</div>
+        <h3 style="color: white;">Ready to explore your PDFs?</h3>
+        <p style="color: #AAA6CA; font-size: 14px; line-height: 1.7;">
+            Upload your document above and click Process PDF.
+            Your AI assistant will be ready to answer your questions.
         </p>
     </div>
     """, unsafe_allow_html=True)
