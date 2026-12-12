@@ -317,6 +317,38 @@ hr {
     }
 }
 
+/* MOBILE IMPROVEMENTS */
+
+@media screen and (max-width: 768px) {
+
+    .block-container {
+        padding-top: 3rem !important;
+    }
+
+    /* Upload button contrast */
+    div[data-testid="stFileUploader"] button {
+        background: linear-gradient(100deg, #7046DB, #6366F1) !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 10px !important;
+    }
+
+    div[data-testid="stFileUploader"] button * {
+        color: #FFFFFF !important;
+    }
+
+    /* Upload information */
+    div[data-testid="stFileUploader"] small {
+        color: #C4B5FD !important;
+    }
+
+    /* Compact welcome section */
+    .welcome-card {
+        padding: 20px !important;
+        margin-top: 15px !important;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
