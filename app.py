@@ -409,6 +409,13 @@ div[data-testid="stFileUploader"] button * {
 [data-testid="stSidebarCollapseButton"] button {
     background-color: rgba(124, 58, 237, 0.18) !important;
 }
+/* SIDEBAR TOGGLE ARROW */
+[data-testid="stSidebarCollapsedControl"] {
+    filter: brightness(0) saturate(100%)
+            invert(78%) sepia(17%) saturate(1200%)
+            hue-rotate(210deg) brightness(105%);
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
