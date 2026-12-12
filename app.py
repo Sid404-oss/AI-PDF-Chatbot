@@ -383,26 +383,31 @@ div[data-testid="stFileUploader"] button * {
     color: #FFFFFF !important;
 }
 
-/* SIDEBAR ARROW - PURPLE THEME */
+/* FORCE SIDEBAR ARROW COLOR */
+
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapsedControl"] *,
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapseButton"] * {
+    color: #C4B5FD !important;
+}
+
+/* Target SVG icons and their paths */
+
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] svg path,
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarCollapseButton"] svg path {
+    color: #C4B5FD !important;
+    fill: #C4B5FD !important;
+    stroke: #C4B5FD !important;
+}
+
+/* Arrow background */
 
 [data-testid="stSidebarCollapsedControl"] button,
 [data-testid="stSidebarCollapseButton"] button {
-    color: #C4B5FD !important;
-    background: rgba(124, 58, 237, 0.12) !important;
-}
-
-/* Arrow icon */
-[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="stSidebarCollapseButton"] svg {
-    color: #C4B5FD !important;
-    stroke: #C4B5FD !important;
-    fill: #C4B5FD !important;
-}
-
-/* Hover */
-[data-testid="stSidebarCollapsedControl"] button:hover,
-[data-testid="stSidebarCollapseButton"] button:hover {
-    background: rgba(124, 58, 237, 0.3) !important;
+    background-color: rgba(124, 58, 237, 0.18) !important;
 }
 </style>
 """, unsafe_allow_html=True)
