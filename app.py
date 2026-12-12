@@ -410,10 +410,9 @@ div[data-testid="stFileUploader"] button * {
     background-color: rgba(124, 58, 237, 0.18) !important;
 }
 /* SIDEBAR TOGGLE ARROW */
-[data-testid="stSidebarCollapsedControl"] {
-    filter: brightness(0) saturate(100%)
-            invert(78%) sepia(17%) saturate(1200%)
-            hue-rotate(210deg) brightness(105%);
+[data-testid="stSidebarCollapsedControl"] 
+[data-testid="stIconMaterial"] {
+    color: #C4B5FD !important;
     opacity: 1 !important;
 }
 </style>
