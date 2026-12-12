@@ -348,7 +348,38 @@ hr {
         margin-top: 15px !important;
     }
 }
+/* SIDEBAR ARROW COLOR */
 
+/* Sidebar open/close buttons */
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] button {
+    color: #C4B5FD !important;
+}
+
+/* Arrow icon */
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] svg {
+    color: #C4B5FD !important;
+    fill: none !important;
+    stroke: #C4B5FD !important;
+}
+
+/* Hover effect */
+[data-testid="stSidebarCollapsedControl"] button:hover,
+[data-testid="stSidebarCollapseButton"] button:hover {
+    background: rgba(124, 58, 237, 0.2) !important;
+}
+
+/* Upload size text colour */
+div[data-testid="stFileUploader"] small {
+    color: #C4B5FD !important;
+    font-size: 12px !important;
+}
+
+/* Upload label colour */
+div[data-testid="stFileUploader"] label {
+    color: #E9D5FF !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
