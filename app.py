@@ -370,15 +370,17 @@ hr {
     background: rgba(124, 58, 237, 0.2) !important;
 }
 
-/* Upload size text colour */
-div[data-testid="stFileUploader"] small {
+/* FIX MOBILE UPLOAD SIZE TEXT */
+
+div[data-testid="stFileUploader"] 
+[data-testid="stFileUploaderDropzone"] * {
     color: #C4B5FD !important;
-    font-size: 12px !important;
 }
 
-/* Upload label colour */
-div[data-testid="stFileUploader"] label {
-    color: #E9D5FF !important;
+/* Keep upload button text white */
+div[data-testid="stFileUploader"] button,
+div[data-testid="stFileUploader"] button * {
+    color: #FFFFFF !important;
 }
 </style>
 """, unsafe_allow_html=True)
