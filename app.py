@@ -410,8 +410,7 @@ div[data-testid="stFileUploader"] button * {
     background-color: rgba(124, 58, 237, 0.18) !important;
 }
 /* SIDEBAR TOGGLE ARROW */
-[data-testid="stSidebarCollapsedControl"] 
-[data-testid="stIconMaterial"] {
+span[data-testid="stIconMaterial"] {
     color: #C4B5FD !important;
     opacity: 1 !important;
 }
