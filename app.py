@@ -382,6 +382,28 @@ div[data-testid="stFileUploader"] button,
 div[data-testid="stFileUploader"] button * {
     color: #FFFFFF !important;
 }
+
+/* SIDEBAR ARROW - PURPLE THEME */
+
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] button {
+    color: #C4B5FD !important;
+    background: rgba(124, 58, 237, 0.12) !important;
+}
+
+/* Arrow icon */
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] svg {
+    color: #C4B5FD !important;
+    stroke: #C4B5FD !important;
+    fill: #C4B5FD !important;
+}
+
+/* Hover */
+[data-testid="stSidebarCollapsedControl"] button:hover,
+[data-testid="stSidebarCollapseButton"] button:hover {
+    background: rgba(124, 58, 237, 0.3) !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
